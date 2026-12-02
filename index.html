@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YOUTH ACCESS BF · Danse et informatique pour les jeunes</title>
+  <meta name="description" content="YOUTH ACCESS BF forme les enfants et les jeunes du Burkina Faso : danse traditionnelle et moderne, et informatique pour tous.">
+  <meta name="theme-color" content="#0B4EA2">
+  <link rel="icon" href="img/favicon.png">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@barba/core@2.10.3/dist/barba.umd.js"></script>
+  <script defer src="js/main.js?v=3"></script>
+</head>
+<body data-barba="wrapper">
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<div class="preloader" aria-hidden="true">
+  <div class="box">
+    <div class="emb">
+      <svg viewBox="0 0 300 120"><path class="arc" d="M20 110 A140 110 0 0 1 280 110" fill="none" stroke="#F47B20" stroke-width="6" stroke-linecap="round"/><path class="arc" d="M45 115 A115 90 0 0 1 255 115" fill="none" stroke="#0B4EA2" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"/></svg>
+      <img src="img/embleme.webp" alt="" width="324" height="266">
+    </div>
+    <div class="slogan">Un jeune éveillé, un leader accompli.</div>
+    <div class="pct">0 %</div>
+  </div>
+</div>
+<div class="curtain" aria-hidden="true"><span class="c1"></span><span class="c2"></span><span class="c3"><img src="img/embleme.webp" alt="" width="324" height="266"></span></div>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="YOUTH ACCESS BF, accueil">
+      <img src="img/embleme.webp" alt="" width="324" height="266"><span>YOUTH <em>ACCESS</em> BF</span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="index.html" data-nav="accueil">Accueil</a>
+      <a href="danse.html" data-nav="danse">Danse</a>
+      <a href="informatique.html" data-nav="informatique">Informatique</a>
+      <a class="btn btn-primaire btn-magnet" href="contact.html" data-nav="contact">Nous contacter</a>
+    </nav>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu-mobile"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="menu-mobile" id="menu-mobile" aria-label="Menu mobile" hidden>
+  <a href="index.html" data-nav="accueil">Accueil</a>
+  <a href="danse.html" data-nav="danse">Danse</a>
+  <a href="informatique.html" data-nav="informatique">Informatique</a>
+  <a href="contact.html" data-nav="contact">Contact</a>
+  <p class="slogan">Un jeune éveillé, un leader accompli.</p>
+</nav>
+
+<main id="contenu" data-barba="container" data-barba-namespace="accueil">
+
+  <section class="hero">
+    <span class="blob b1"></span><span class="blob b2"></span>
+    <div class="wrap">
+      <div>
+        <span class="kicker" data-hero="texte">Burkina Faso · Entreprise sociale</span>
+        <h1>Révéler le talent <span class="o">de chaque jeune</span></h1>
+        <p class="lead" data-hero="texte">Danse traditionnelle, danse moderne et informatique&nbsp;: nous aidons les enfants à grandir fiers de leur culture et prêts pour le monde numérique.</p>
+        <div class="btns">
+          <a class="btn btn-primaire btn-magnet" data-hero="bouton" href="#formations" data-no-barba>Découvrir nos formations <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-secondaire btn-magnet" data-hero="bouton" href="contact.html">Nous contacter</a>
+        </div>
+      </div>
+      <div class="visuel" data-hero="visuel"><svg viewBox="0 0 500 500" role="img" aria-label="Trois jeunes qui dansent, un tambour et un ordinateur">
+  <circle class="orbite" cx="250" cy="250" r="232" fill="none" stroke="#C9DBF3" stroke-width="2" stroke-dasharray="4 14"/>
+  <circle cx="250" cy="250" r="185" fill="#0B4EA2"/>
+  <path class="draw" d="M95 205 A160 160 0 0 1 405 205" fill="none" stroke="#F47B20" stroke-width="14" stroke-linecap="round"/>
+  <g transform="translate(160,300) scale(0.9)"><g class="perso"><circle cx="0" cy="-64" r="15" fill="#F47B20"/><path d="M-44 -46 Q-10 -20 0 -8 Q10 -20 44 -46" stroke="#F47B20" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M0 -10 L0 34 M0 32 L-16 70 M0 32 L16 70" stroke="#F47B20" stroke-width="15" fill="none" stroke-linecap="round"/></g></g><g transform="translate(250,280) scale(1.15)"><g class="perso"><circle cx="0" cy="-64" r="15" fill="#FFFFFF"/><path d="M-44 -46 Q-10 -20 0 -8 Q10 -20 44 -46" stroke="#FFFFFF" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M0 -10 L0 34 M0 32 L-16 70 M0 32 L16 70" stroke="#FFFFFF" stroke-width="15" fill="none" stroke-linecap="round"/></g></g><g transform="translate(340,300) scale(0.9)"><g class="perso"><circle cx="0" cy="-64" r="15" fill="#F47B20"/><path d="M-44 -46 Q-10 -20 0 -8 Q10 -20 44 -46" stroke="#F47B20" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M0 -10 L0 34 M0 32 L-16 70 M0 32 L16 70" stroke="#F47B20" stroke-width="15" fill="none" stroke-linecap="round"/></g></g>
+  <path class="draw" d="M120 380 Q170 350 250 362 Q330 374 380 345" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".9"/>
+  <g transform="translate(70 395)"><rect x="-58" y="-48" width="116" height="96" rx="22" fill="#F47B20"/><g transform="scale(.5)"><g class="draw-g" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path class="draw" d="M-46 -60 C-46 -74 46 -74 46 -60 C46 -46 -46 -46 -46 -60 Z" stroke="#fff" stroke-width="6"/>
+  <path class="draw" d="M-46 -60 C-44 -20 -16 -6 -14 14 C-12 34 -30 50 -30 66 L30 66 C30 50 12 34 14 14 C16 -6 44 -20 46 -60" stroke="#fff" stroke-width="6"/>
+  <path class="draw" d="M-40 -46 L-14 14 M40 -46 L14 14 M-14 14 L-26 62 M14 14 L26 62" stroke="#fff" stroke-width="3" opacity=".7"/>
+</g></g></g>
+  <g transform="translate(430 385)"><rect x="-62" y="-50" width="124" height="100" rx="22" fill="#fff" stroke="#DDE5EF" stroke-width="2"/>
+    <rect class="draw" x="-36" y="-28" width="72" height="44" rx="5" fill="none" stroke="#0B4EA2" stroke-width="5"/>
+    <path class="draw" d="M-46 26 L46 26" stroke="#0B4EA2" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-24 -14 h22 M-24 -2 h34" stroke="#F47B20" stroke-width="4" stroke-linecap="round"/><rect class="blink" x="14" y="-6" width="4" height="10" fill="#F47B20"/></g>
+  <circle class="orbite" cx="250" cy="18" r="9" fill="#F47B20"/>
+</svg></div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">Défiler<i></i></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="piste"><span>Danse traditionnelle</span><span>Danse moderne</span><span>Percussions</span><span>Informatique pour tous</span><span>Word · Excel · Internet</span><span>Un jeune éveillé, un leader accompli</span></div></div>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="kicker">Notre mission</span>
+      <p class="manifeste" data-scroll-text>Nous révélons, développons et valorisons le potentiel des enfants et des jeunes&nbsp;: <span class="o">confiance en soi</span>, leadership, valeurs citoyennes et responsabilité, pour construire une génération d’adultes accomplis.</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="formations">
+    <div class="wrap">
+      <span class="kicker">Nos formations</span>
+      <h2 data-split>Deux univers, un même objectif</h2>
+      <p class="lead" data-reveal>L’art révèle le talent et la culture. Le numérique donne les compétences pour le monde d’aujourd’hui. Ensemble, ils préparent les jeunes à la vie.</p>
+      <div class="univers">
+        <a class="carte-u danse" href="danse.html" data-danse>
+          <h3>Danse traditionnelle et moderne</h3>
+          <p>Rythmes du terroir, percussions et chorégraphies modernes pour gagner en discipline, en confiance et en fierté culturelle.</p>
+          <div class="tags"><span>6 à 17 ans</span><span>Tous les samedis</span><span>14 h – 16 h</span></div>
+          <span class="plus"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></i>Voir la formation</span>
+          <span class="deco"><svg viewBox="-80 -90 160 170"><g class="draw-g" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path class="draw" d="M-46 -60 C-46 -74 46 -74 46 -60 C46 -46 -46 -46 -46 -60 Z" stroke="#fff" stroke-width="6"/>
+  <path class="draw" d="M-46 -60 C-44 -20 -16 -6 -14 14 C-12 34 -30 50 -30 66 L30 66 C30 50 12 34 14 14 C16 -6 44 -20 46 -60" stroke="#fff" stroke-width="6"/>
+  <path class="draw" d="M-40 -46 L-14 14 M40 -46 L14 14 M-14 14 L-26 62 M14 14 L26 62" stroke="#fff" stroke-width="3" opacity=".7"/>
+</g></svg></span>
+        </a>
+        <a class="carte-u info" href="informatique.html" data-info>
+          <h3>Informatique pour tous</h3>
+          <p>Un mois pendant les vacances pour apprendre l’ordinateur, Word, Excel, Internet en sécurité et découvrir l’intelligence artificielle.</p>
+          <div class="tags"><span>À partir de 9 ans</span><span>Mi-juillet à mi-août</span><span>Lun · Mer · Ven</span></div>
+          <span class="plus"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></i>Voir la formation</span>
+          <span class="deco"><svg viewBox="0 0 220 170"><rect class="draw" x="30" y="20" width="160" height="105" rx="10" fill="none" stroke="#fff" stroke-width="8"/><path d="M10 140 H210 L196 155 H24 Z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><rect class="blink" x="96" y="62" width="8" height="18" fill="#F47B20"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="kicker">Quand&nbsp;?</span>
+      <h2 data-split>Des horaires pensés pour les enfants</h2>
+      <p class="lead" data-reveal>Pendant l’année scolaire, les enfants ne sont libres que le samedi. Pendant les vacances, l’informatique s’ajoute en semaine.</p>
+      <div class="horaires">
+        <div class="horaire" data-reveal><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#F47B20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><h3>Danse traditionnelle et moderne</h3><div class="quand">Samedi · 14 h – 16 h</div><p>Toute l’année, pendant l’école comme pendant les vacances.</p></div></div>
+        <div class="horaire info" data-reveal><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0B4EA2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><h3>Informatique pour tous</h3><div class="quand">Lun · Mer · Ven · 9 h – 12 h</div><p>Pendant les vacances, de mi-juillet à mi-août.</p></div></div>
+      </div>
+      <div class="chiffres">
+        <div class="chiffre" data-reveal><strong><span data-count="2">2</span><small>h</small></strong><span>de danse chaque samedi</span></div>
+        <div class="chiffre" data-reveal><strong><span data-count="12">12</span></strong><span>séances d’informatique</span></div>
+        <div class="chiffre" data-reveal><strong><span data-count="36">36</span><small>h</small></strong><span>de formation informatique</span></div>
+        <div class="chiffre" data-reveal><strong><span data-count="9">9</span><small>ans</small></strong><span>âge minimum en informatique</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <span class="kicker">Notre façon de travailler</span>
+      <h2 data-split>Ce qui nous distingue</h2>
+      <div class="atouts">
+        <div class="atout" data-reveal><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><h3>Approche complète</h3><p>L’art, le numérique et le développement personnel réunis dans un même parcours.</p></div>
+        <div class="atout" data-reveal><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/></svg></span><h3>Méthode pratique</h3><p>Les enfants font, essaient et recommencent. On apprend en faisant et en jouant.</p></div>
+        <div class="atout" data-reveal><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3>Nous venons à vous</h3><p>Intervention directement dans vos locaux, sans déplacement pour les enfants.</p></div>
+        <div class="atout" data-reveal><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg></span><h3>Suivi de chaque enfant</h3><p>Accompagnement tout au long du parcours, avec des retours réguliers à la structure.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta" data-reveal>
+        <span class="cercle k1"></span><span class="cercle k2"></span>
+        <span class="kicker" style="color:#FFB27A">ONG · Écoles · Centres</span>
+        <h2>Vous accueillez des enfants&nbsp;? Nous venons à vous.</h2>
+        <p>Nous intervenons directement dans vos locaux, avec nos encadreurs, nos programmes et nos supports. Demandez le catalogue des formations et les tarifs.</p>
+        <div class="btns"><a class="btn btn-primaire btn-magnet" href="contact.html">Demander le catalogue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <span class="logo-f"><img src="img/logo.webp" alt="YOUTH ACCESS BF" width="553" height="373"></span>
+          <p style="margin-top:1.2rem;max-width:26em">Entreprise sociale burkinabè : danse traditionnelle et moderne, et informatique pour tous, directement dans vos structures.</p>
+        </div>
+        <div>
+          <h4>Nos formations</h4>
+          <ul><li><a href="danse.html">Danse traditionnelle et moderne</a></li><li><a href="informatique.html">Informatique pour tous</a></li><li><a href="contact.html">Demander le catalogue</a></li></ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul><li>Tél. / WhatsApp : <a href="tel:+22654154862">+226 54 15 48 62</a> · <a href="tel:+22605733789">+226 05 73 37 89</a></li><li>E-mail : <a href="mailto:contact@youthaccess.com">contact@youthaccess.com</a></li><li>Burkina Faso</li></ul>
+        </div>
+      </div>
+      <div class="bas"><span>© 2027 YOUTH ACCESS BF</span><span>« Un jeune éveillé, un leader accompli. »</span></div>
+    </div>
+  </footer>
+</main>
+</body>
+</html>
