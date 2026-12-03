@@ -4,22 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Import-export et achat sur Alibaba · YOUTH ACCESS BF</title>
-  <meta name="description" content="Bientôt : formation à l’import-export et à l’achat sur Alibaba, de la Chine vers le Burkina Faso, avec YOUTH ACCESS BF.">
+  <meta name="description" content="Bientôt chez YOUTH ACCESS BF : Commander sur Alibaba, choisir un fournisseur fiable et faire venir sa marchandise de Chine ou d’ailleurs jusqu’au Burkina.">
   <meta name="theme-color" content="#0B4EA2">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="YOUTH ACCESS BF">
+  <meta property="og:title" content="Import-export et achat sur Alibaba · YOUTH ACCESS BF">
+  <meta property="og:description" content="Bientôt chez YOUTH ACCESS BF : Commander sur Alibaba, choisir un fournisseur fiable et faire venir sa marchandise de Chine ou d’ailleurs jusqu’au Burkina.">
+  <meta property="og:image" content="https://youth-access-site.vercel.app/img/logo.png">
+  <meta property="og:locale" content="fr_FR">
   <link rel="icon" href="img/favicon.png">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=7">
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@barba/core@2.10.3/dist/barba.umd.js"></script>
-  <script defer src="js/main.js?v=5"></script>
+  <script defer src="js/main.js?v=7"></script>
 </head>
 <body data-barba="wrapper">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -43,7 +49,9 @@
     </a>
     <nav class="nav" aria-label="Navigation principale">
       <a href="index.html" data-nav="accueil">Accueil</a>
+      <a href="a-propos.html" data-nav="a-propos">À propos</a>
       <a href="catalogue.html" data-nav="catalogue">Catalogue</a>
+      <a href="actualites.html" data-nav="actualites">Actualités</a>
       <a class="btn btn-primaire btn-magnet" href="contact.html" data-nav="contact">Nous contacter</a>
     </nav>
     <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu-mobile"><span></span><span></span><span></span></button>
@@ -51,21 +59,26 @@
 </header>
 <nav class="menu-mobile" id="menu-mobile" aria-label="Menu mobile" hidden>
   <a href="index.html" data-nav="accueil">Accueil</a>
+  <a href="a-propos.html" data-nav="a-propos">À propos</a>
   <a href="catalogue.html" data-nav="catalogue">Catalogue</a>
+  <a href="actualites.html" data-nav="actualites">Actualités</a>
   <a href="contact.html" data-nav="contact">Contact</a>
   <p class="slogan">Un jeune éveillé, un leader accompli.</p>
 </nav>
 
-<main id="contenu" data-barba="container" data-barba-namespace="import-export" data-nav-actif="catalogue">
+<main id="contenu" data-barba="container" data-barba-namespace="export" data-nav-actif="catalogue">
 
-  <section class="hero hero-page">
+  <section class="hero hero-page avec-photo">
+    <span class="fond-photo clair" style="background-image:url(img/photos/classe-flou.webp)" aria-hidden="true"></span>
     <span class="blob b1" style="background:var(--orange-c)"></span><span class="blob b2" style="background:var(--bleu-c)"></span>
     <div class="wrap">
       <div>
-        <span class="kicker" data-hero="texte">Formation · Bientôt</span>
+        <span class="kicker" data-hero="texte">Métiers et entrepreneuriat · Bientôt</span>
         <h1>Import-export <span class="o">et achat sur Alibaba</span></h1>
+        
         <p class="lead" data-hero="texte">Apprendre à acheter sur Alibaba, à choisir un fournisseur fiable et à faire venir sa marchandise de Chine ou d’ailleurs jusqu’au Burkina Faso, sans mauvaise surprise.</p>
-        <div class="btns"><a class="btn btn-primaire btn-magnet" data-hero="bouton" href="contact.html?formation=export">Être prévenu du lancement <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-secondaire btn-magnet" data-hero="bouton" href="catalogue.html">Tout le catalogue</a></div>
+        <p class="annonce" data-hero="texte"><span class="statut bientot">Bientôt</span>Cette formation arrive bientôt. Écrivez-nous pour être informé en priorité.</p>
+        <div class="btns"><a class="btn btn-primaire btn-magnet" data-hero="bouton" href="contact.html?formation=export">Voir le forfait <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-secondaire btn-magnet" data-hero="bouton" href="catalogue.html">Tout le catalogue</a></div>
       </div>
       <div class="visuel" data-hero="visuel"><svg viewBox="0 0 500 500" role="img" aria-label="Un globe et une route de la Chine vers le Burkina Faso">
   <circle class="orbite" cx="250" cy="250" r="232" fill="none" stroke="#C9DBF3" stroke-width="2" stroke-dasharray="4 14"/>
@@ -87,38 +100,55 @@
   <section class="section alt">
     <div class="wrap">
       <span class="kicker">En bref</span>
-      <h2 data-split>Une formation en préparation</h2>
-      <div class="fiche"><div data-reveal><b>Statut</b><span>En préparation</span></div><div data-reveal><b>Format</b><span>Cas pratiques</span></div><div data-reveal><b>Lieu</b><span>Dans vos locaux</span></div><div data-reveal><b>Dates et tarifs</b><span>Au lancement</span></div></div>
+      <h2 data-split>L’essentiel en un coup d’œil</h2>
+      <div class="fiche"><div data-reveal><b>Statut</b><span>Bientôt</span></div><div data-reveal><b>Format</b><span>Cas pratiques</span></div><div data-reveal><b>Lieu</b><span>Dans vos locaux</span></div><div data-reveal><b>Forfait</b><span>Sur demande</span></div></div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <span class="kicker">Le contenu prévu</span>
-      <h2 data-split>Ce que vous apprendrez</h2>
-      <p class="lead" data-reveal>Programme prévisionnel, précisé au lancement. Exemple principal&nbsp;: de la Chine vers le Burkina Faso, mais la méthode vaut pour d’autres pays.</p>
-      <div class="trois"><div class="bloc" data-info><div class="num">01</div><h3>Acheter sur Alibaba</h3><p>Trouver un produit, comparer les offres, négocier et vérifier qu’un fournisseur est sérieux.</p></div><div class="bloc" data-info><div class="num">02</div><h3>Transport et dédouanement</h3><p>Fret maritime ou aérien, transitaire, documents et passage en douane jusqu’au Burkina.</p></div><div class="bloc" data-info><div class="num">03</div><h3>Vendre et développer</h3><p>Calculer son prix de revient, éviter les arnaques et lancer son activité.</p></div></div>
+      <span class="kicker">Contenus</span>
+      <h2 data-split>Ce que nous proposons</h2>
+      <p class="lead" data-reveal>Programme prévisionnel. Exemple principal&nbsp;: de la Chine vers le Burkina Faso, mais la méthode vaut pour d’autres pays.</p>
+      <ul class="points"><li data-reveal><i></i>Acheter sur Alibaba</li><li data-reveal><i></i>Vérifier un fournisseur</li><li data-reveal><i></i>Transport et dédouanement</li><li data-reveal><i></i>Prix de revient</li><li data-reveal><i></i>Éviter les arnaques</li></ul>
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true" style="background:var(--bleu-f)"><div class="piste"><span>Alibaba</span><span>Chine → Burkina Faso</span><span>Fournisseurs</span><span>Transport</span><span>Douane</span><span>Entrepreneuriat</span></div></div>
+  <div class="marquee" aria-hidden="true" style="background:var(--bleu)"><div class="piste"><span>Acheter sur Alibaba</span><span>Vérifier un fournisseur</span><span>Transport et dédouanement</span><span>Prix de revient</span><span>Éviter les arnaques</span></div></div>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="kicker">Déroulé</span>
+      <h2 data-split>Comment ça se passe</h2>
+      <div class="trois"><div class="bloc" data-reveal><div class="num">01</div><h3>Acheter</h3><p>Trouver un produit, comparer les offres, négocier.</p></div><div class="bloc" data-reveal><div class="num">02</div><h3>Faire venir</h3><p>Fret maritime ou aérien, transitaire, douane au Burkina.</p></div><div class="bloc" data-reveal><div class="num">03</div><h3>Vendre</h3><p>Calculer son prix de revient et lancer son activité.</p></div></div>
+    </div>
+  </section>
 
   <section class="section alt">
     <div class="wrap">
-      <span class="kicker">Ce que vous y gagnez</span>
-      <h2 data-split>Un savoir-faire qui ouvre des portes</h2>
+      <span class="kicker">Ce que le jeune en retire</span>
+      <h2 data-split>Des acquis pour la vie</h2>
       <div class="gains"><div class="gain" data-reveal><i></i><div><b>Esprit d’entreprise</b><span>Passer de l’idée à une vraie activité</span></div></div><div class="gain" data-reveal><i></i><div><b>Négociation</b><span>Discuter prix, quantités et délais</span></div></div><div class="gain" data-reveal><i></i><div><b>Prudence</b><span>Reconnaître et éviter les arnaques</span></div></div><div class="gain" data-reveal><i></i><div><b>Organisation</b><span>Suivre une commande de bout en bout</span></div></div><div class="gain" data-reveal><i></i><div><b>Ouverture au monde</b><span>Comprendre le commerce international</span></div></div><div class="gain" data-reveal><i></i><div><b>Autonomie</b><span>Créer son propre revenu</span></div></div></div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
+      <div class="forfait" data-reveal>
+        <div><span class="kicker">Forfait</span><h2>Forfait communiqué sur demande</h2><p>Le forfait dépend du nombre de jeunes, de la durée et du lieu. Écrivez-nous&nbsp;: nous vous répondons avec une proposition adaptée.</p></div>
+        <a class="btn btn-primaire btn-magnet" href="contact.html?formation=export">Voir le forfait <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
       <div class="cta" data-reveal>
-        <span class="cercle k1"></span><span class="cercle k2"></span>
-        <span class="kicker" style="color:#FFB27A">Bientôt disponible</span>
-        <h2>Soyez prévenu en premier.</h2>
-        <p>Laissez-nous vos coordonnées&nbsp;: nous vous contacterons dès l’ouverture des inscriptions, avec le programme complet et les tarifs.</p>
-        <div class="btns"><a class="btn btn-primaire btn-magnet" href="contact.html?formation=export">Être prévenu du lancement <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-blanc btn-magnet" href="catalogue.html">Tout le catalogue</a></div>
+        <span class="fond-photo cta-photo" style="background-image:url(img/photos/classe-flou.webp)" aria-hidden="true"></span><span class="cercle k1"></span><span class="cercle k2"></span>
+        <span class="kicker" style="color:#FFB27A">ONG · Écoles · Centres</span>
+        <h2>Vous accueillez des jeunes&nbsp;? Nous venons à vous.</h2>
+        <p>Nous intervenons directement dans vos locaux, avec nos encadreurs, nos programmes et nos supports.</p>
+        <div class="btns"><a class="btn btn-primaire btn-magnet" href="catalogue.html">Voir le catalogue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-blanc btn-magnet" href="contact.html">Nous contacter</a></div>
       </div>
     </div>
   </section>
@@ -126,19 +156,24 @@
     <div class="wrap">
       <div class="grid">
         <div>
-          <span class="logo-f"><img src="img/logo.webp" alt="YOUTH ACCESS BF" width="553" height="373"></span>
+          <span class="logo-f"><img src="img/logo.webp" alt="YOUTH ACCESS BF" width="553" height="373" loading="lazy"></span>
           <p style="margin-top:1.2rem;max-width:26em">Entreprise sociale burkinabè : des formations pratiques pour révéler le talent des jeunes, directement dans vos structures.</p>
         </div>
         <div>
           <h4>Nos formations</h4>
-          <ul><li><a href="danse.html">Danse traditionnelle et moderne</a></li><li><a href="informatique.html">Informatique pour tous</a></li><li><a href="cuisine.html">Cuisine, pâtisserie et mets gourmets</a></li><li><a href="import-export.html">Import-export et achat sur Alibaba</a></li><li><a href="catalogue.html">Tout le catalogue</a></li></ul>
+          <ul><li><a href="danse.html">Danse traditionnelle et moderne</a></li><li><a href="informatique.html">Informatique pour tous</a></li><li><a href="accompagnement-scolaire.html">Accompagnement scolaire</a></li><li><a href="musique.html">Musique et orchestre</a></li><li><a href="education-numerique.html">Éducation numérique</a></li><li><a href="rencontres.html">Rencontres avec des modèles</a></li><li><a href="cuisine.html">Cuisine, pâtisserie et mets gourmets</a></li><li><a href="import-export.html">Import-export et achat sur Alibaba</a></li><li><a href="catalogue.html">Tout le catalogue</a></li></ul>
+        </div>
+        <div>
+          <h4>YOUTH ACCESS</h4>
+          <ul><li><a href="a-propos.html">À propos</a></li><li><a href="catalogue.html">Catalogue</a></li><li><a href="actualites.html">Actualités</a></li><li><a href="contact.html">Nous contacter</a></li></ul>
         </div>
         <div>
           <h4>Contact</h4>
-          <ul><li>Tél. / WhatsApp : <a href="tel:+22654154862">+226 54 15 48 62</a> · <a href="tel:+22605733789">+226 05 73 37 89</a></li><li>E-mail : <a href="mailto:contact@youthaccess.com">contact@youthaccess.com</a></li><li>Burkina Faso</li></ul>
+          <ul><li>Tél. / WhatsApp :<br><a href="tel:+22654154862">+226 54 15 48 62</a><br><a href="tel:+22605733789">+226 05 73 37 89</a></li><li><a href="mailto:contact@youthaccess.com">contact@youthaccess.com</a></li><li>Burkina Faso</li></ul>
         </div>
       </div>
-      <div class="bas"><span>© 2027 YOUTH ACCESS BF</span><span>« Un jeune éveillé, un leader accompli. »</span></div>
+      
+      <div class="bas"><span>© <span data-annee>2026</span> YOUTH ACCESS BF</span><span>« Un jeune éveillé, un leader accompli. »</span></div>
     </div>
   </footer>
 </main>

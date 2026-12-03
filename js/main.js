@@ -129,6 +129,22 @@
             scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
           });
           gsap.to($$('.blob', hero), { yPercent: -25, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+          // Fond photo : fondu enchaîné lent entre les images + léger zoom (effet Ken Burns)
+          const fonds = $$('.hero-fond', hero);
+          if (fonds.length) {
+            gsap.fromTo($('.hero-fonds', hero), { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'power2.out' });
+            fonds.forEach((f) => gsap.fromTo(f, { scale: 1 }, { scale: 1.12, duration: 14, ease: 'none', repeat: -1, yoyo: true }));
+            if (fonds.length > 1) {
+              const boucle = gsap.timeline({ repeat: -1, delay: 5 });
+              fonds.forEach((f, i) => {
+                const suivant = fonds[(i + 1) % fonds.length];
+                boucle.to(f, { opacity: 0, duration: 2, ease: 'sine.inOut' }, i * 7)
+                  .to(suivant, { opacity: 1, duration: 2, ease: 'sine.inOut' }, i * 7);
+              });
+              boucle.to({}, { duration: 0.01 }, fonds.length * 7);   // chaque image reste ~5 s avant la boucle suivante
+            }
+            gsap.to($('.hero-fonds', hero), { yPercent: 12, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+          }
         });
       }
 
@@ -174,6 +190,14 @@
           scrollTrigger: { trigger: svg, start: 'top 85%', once: true },
         });
       });
+
+      // Compteurs calculés à partir des offres présentes dans la page (data-offre = statut)
+      $$('[data-count-auto]', scope).forEach((el) => {
+        const offres = $$('[data-offre]', scope), t = el.dataset.countAuto;
+        const n = t === 'total' ? offres.length : offres.filter((o) => (o.dataset.offre === 'Disponible') === (t === 'dispo')).length;
+        el.dataset.count = n; el.textContent = n;
+      });
+      $$('[data-annee]', scope).forEach((el) => { el.textContent = new Date().getFullYear(); });
 
       // Compteurs (chiffres réels uniquement)
       $$('[data-count]', scope).forEach((el) => {
@@ -247,6 +271,81 @@
         }));
       });
 
+      // Filtres (catalogue, actualités) : sortie rapide, entrée en cascade
+      $$('[data-filtres]', scope).forEach((barre) => mm.add('(min-width: 0px)', () => {
+        const grille = $(barre.dataset.filtres, scope);
+        const vide = grille?.parentElement.querySelector('.vide');
+        const clic = (e) => {
+          const b = e.target.closest('button[data-filtre]'); if (!b || !grille) return;
+          $$('button', barre).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          const f = b.dataset.filtre, items = $$('[data-cat]', grille);
+          const garder = items.filter((i) => f === 'tout' || i.dataset.cat === f);
+          const partants = items.filter((i) => !i.hidden && !garder.includes(i));
+          const suite = () => {
+            items.forEach((i) => { i.hidden = !garder.includes(i); });
+            if (vide) vide.hidden = garder.length > 0;
+            gsap.fromTo(garder, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: reduit ? 0.01 : 0.45, stagger: MOTION.cascade, ease: MOTION.easeOut, overwrite: true });
+            ScrollTrigger.refresh();
+          };
+          if (partants.length && !reduit) gsap.to(partants, { opacity: 0, y: -12, duration: 0.2, ease: MOTION.easeIn, overwrite: true, onComplete: suite });
+          else suite();
+        };
+        barre.addEventListener('click', clic);
+        return () => barre.removeEventListener('click', clic);
+      }));
+
+      // Frise de l'histoire et ligne des valeurs : se tracent au défilement
+      const frise = $('[data-frise]', scope);
+      if (frise) {
+        const trait = $('.frise-ligne i', frise);
+        if (reduit) gsap.set(trait, { scaleY: 1 });
+        else gsap.fromTo(trait, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: frise, start: 'top 70%', end: 'bottom 65%', scrub: 0.5 } });
+      }
+      const valeurs = $('[data-valeurs]', scope);
+      if (valeurs) {
+        const trait = $('.valeurs-ligne i', valeurs), cartesV = $$('.valeur', valeurs);
+        const marque = (p) => cartesV.forEach((c, i) => c.classList.toggle('atteinte', p >= i / (cartesV.length - 1) - 0.02));
+        if (reduit) { gsap.set(trait, { scale: 1 }); marque(1); }
+        else {
+          mm.add('(min-width: 821px)', () => { gsap.fromTo(trait, { scaleX: 0, scaleY: 1 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: valeurs, start: 'top 75%', end: 'bottom 70%', scrub: 0.5, onUpdate: (s) => marque(s.progress) } }); });
+          mm.add('(max-width: 820px)', () => { gsap.fromTo(trait, { scaleY: 0, scaleX: 1 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: valeurs, start: 'top 70%', end: 'bottom 60%', scrub: 0.5, onUpdate: (s) => marque(s.progress) } }); });
+        }
+      }
+
+      // Acquis : carte du Burkina, repères liés aux cartes (dans les deux sens)
+      const acquis = $('[data-acquis]', scope);
+      if (acquis) mm.add('(min-width: 0px)', () => {
+        const reperes = $$('.repere', acquis), cartesA = $$('.acquis-carte', acquis);
+        const activer = (lieu, anime) => {
+          reperes.forEach((r) => r.classList.toggle('actif', r.dataset.lieu === lieu));
+          cartesA.forEach((c) => c.classList.toggle('actif', c.dataset.lieu === lieu));
+          const r = reperes.find((x) => x.dataset.lieu === lieu);
+          if (anime && r && !reduit) {
+            gsap.fromTo($('.onde', r), { scale: 1, opacity: 1, transformOrigin: '50% 50%' }, { scale: 3.4, opacity: 0, duration: 1, ease: 'power2.out' });
+            gsap.fromTo($('.point', r), { scale: 1.35, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.6, ease: 'back.out(3)' });
+          }
+        };
+        const off = [];
+        const ecoute = (el, ev, fn) => { el.addEventListener(ev, fn); off.push(() => el.removeEventListener(ev, fn)); };
+        [...reperes, ...cartesA].forEach((el) => {
+          const go = () => activer(el.dataset.lieu, true);
+          ecoute(el, 'click', go); ecoute(el, 'focus', go);
+          if (ordinateur) ecoute(el, 'mouseenter', go);
+          ecoute(el, 'keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+        });
+        const pays = $('.pays', acquis), points = $$('.repere .point, .repere .halo', acquis);
+        if (reduit) activer('saaba', false);
+        else {
+          gsap.timeline({ scrollTrigger: { trigger: acquis, start: 'top 72%', once: true } })
+            .from(pays, { drawSVG: 0, duration: 1.6, ease: 'power2.inOut' })
+            .from(pays, { fillOpacity: 0, duration: 0.8 }, '-=0.6')
+            .from(points, { scale: 0, transformOrigin: '50% 50%', duration: 0.5, stagger: MOTION.tempo, ease: 'back.out(2.5)' }, '-=0.3')
+            .add(() => activer('saaba', true));
+          gsap.to($$('.halo', acquis), { scale: 2.2, opacity: 0, transformOrigin: '50% 50%', duration: 1.8, ease: 'sine.out', repeat: -1, stagger: 0.9, delay: 2.4 });
+        }
+        return () => off.forEach((f) => f());
+      });
+
       // Pastilles du visuel : bulle d'info au survol (et au focus clavier)
       const pastilles = $$('.visuel .pastille', scope);
       if (pastilles.length) mm.add('(min-width: 0px)', () => {
@@ -306,6 +405,52 @@
     // Recalcul quand les images sont chargées
     const imgs = $$('img', scope).filter((i) => !i.complete);
     Promise.all(imgs.map((i) => new Promise((r) => { i.onload = i.onerror = r; }))).then(() => ScrollTrigger.refresh());
+  }
+
+  /* ---------- 5 bis. Actualités : une seule source, data/actualites.json ---------- */
+  let actusP = null;
+  const chargerActus = () => (actusP ||= fetch('data/actualites.json', { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : [])).catch(() => []));
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const dateFr = (d) => new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const FLECHE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const carteActu = (a) => `<a class="actu" href="article.html?id=${encodeURIComponent(a.id)}" data-cat="${esc(a.categorie)}" data-reveal>`
+    + (a.image ? `<span class="actu-img"><img src="${esc(a.image)}" alt="" loading="lazy" width="600" height="400"></span>` : '<span class="actu-img sans"><img src="img/embleme.webp" alt="" width="324" height="266"></span>')
+    + `<span class="actu-corps"><span class="actu-meta"><span class="actu-cat">${esc(a.categorie)}</span><time datetime="${esc(a.date)}">${dateFr(a.date)}</time></span>`
+    + `<h3>${esc(a.titre)}</h3><p>${esc(a.extrait)}</p><span class="lien">Lire la suite ${FLECHE}</span></span></a>`;
+
+  async function preparerContenu(scope) {
+    const liste = $('[data-actus]', scope), art = $('[data-article]', scope);
+    if (!liste && !art) return;
+    const data = (await chargerActus()).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    if (liste) {
+      const n = +liste.dataset.actus || data.length;
+      liste.innerHTML = data.length ? data.slice(0, n).map(carteActu).join('') : '<p class="actus-attente">Aucune actualité pour le moment.</p>';
+    }
+    if (art) {
+      const a = data.find((x) => x.id === new URLSearchParams(location.search).get('id'));
+      const titre = $('[data-art="titre"]', scope), meta = $('[data-art="meta"]', scope);
+      if (!a) {
+        titre.textContent = 'Article introuvable';
+        $('[data-art="contenu"]', scope).innerHTML = '<p>Cet article n’existe pas ou a été retiré.</p>';
+        $('.partage', scope)?.remove();
+        return;
+      }
+      titre.textContent = a.titre;
+      meta.textContent = `${a.categorie} · ${dateFr(a.date)}`;
+      document.title = `${a.titre} · YOUTH ACCESS BF`;
+      $('[data-art="image"]', scope).innerHTML = a.image ? `<figure class="article-img"><img src="${esc(a.image)}" alt="" width="900" height="560"></figure>` : '';
+      $('[data-art="contenu"]', scope).innerHTML = (a.contenu || []).map((p) => `<p>${esc(p)}</p>`).join('');
+      const url = location.href, texte = `${a.titre} · YOUTH ACCESS BF`;
+      $('[data-partage="whatsapp"]', scope).href = 'https://wa.me/?text=' + encodeURIComponent(texte + ' ' + url);
+      $('[data-partage="facebook"]', scope).href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
+      const copier = $('[data-partage="copier"]', scope);
+      copier.onclick = async () => {
+        try { await navigator.clipboard.writeText(url); copier.textContent = 'Lien copié ✓'; }
+        catch { copier.textContent = 'Copie impossible'; }
+        setTimeout(() => { copier.textContent = 'Copier le lien'; }, 2000);
+      };
+    }
   }
 
   /* ---------- 6. Curseur personnalisé (ordinateur) ---------- */
@@ -374,6 +519,7 @@
           }
           // aucun transform résiduel : sinon les sections épinglées (position:fixed) ne tiennent plus
           gsap.set(next.container, { clearProps: 'transform,translate,opacity' });
+          await preparerContenu(next.container);
           initPage(next.container);
           ScrollTrigger.refresh();
           const h1 = $('h1', next.container);
@@ -400,5 +546,5 @@
   majLiens(conteneur?.dataset.navActif || conteneur?.dataset.barbaNamespace);
   const page = $('[data-barba="container"]') || document;
   gsap.set(page, { opacity: 1 });
-  intro().then(() => initPage(page));
+  Promise.all([intro(), preparerContenu(page)]).then(() => initPage(page));
 })();

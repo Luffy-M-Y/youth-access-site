@@ -1,0 +1,40 @@
+[
+  {
+    "id": "lancement-du-site",
+    "date": "2026-12-03",
+    "categorie": "Actualités",
+    "titre": "Lancement du site YOUTH ACCESS BF",
+    "extrait": "Notre site est en ligne : découvrez qui nous sommes, nos formations et comment nous contacter.",
+    "image": "img/logo.webp",
+    "contenu": [
+      "YOUTH ACCESS BF a désormais son site internet. Vous y trouverez notre histoire, nos valeurs, nos premiers acquis et l’ensemble de nos formations.",
+      "Cette rubrique Actualités vous tiendra informés de nos nouvelles offres, de nos événements et de nos communiqués.",
+      "Une question ? Écrivez-nous depuis la page Contact."
+    ]
+  },
+  {
+    "id": "nouvelles-formations",
+    "date": "2026-12-02",
+    "categorie": "Nouvelles offres",
+    "titre": "De nouvelles formations arrivent",
+    "image": "img/photos/classe.webp",
+    "extrait": "Accompagnement scolaire, musique, éducation numérique et rencontres avec des modèles rejoignent bientôt notre catalogue.",
+    "contenu": [
+      "Notre catalogue s’agrandit. Quatre nouvelles offres sont en préparation : l’accompagnement scolaire, la musique et l’orchestre, l’éducation numérique et les rencontres avec des modèles.",
+      "Elles sont présentées dans le catalogue avec le badge « Bientôt ». Écrivez-nous pour être informé en priorité de leur lancement."
+    ]
+  },
+  {
+    "id": "inscriptions-ouvertes",
+    "date": "2026-12-01",
+    "categorie": "Communiqués",
+    "titre": "Danse traditionnelle et moderne, Informatique pour tous : inscriptions ouvertes",
+    "image": "img/photos/danse.webp",
+    "extrait": "Les structures qui accueillent des jeunes peuvent dès maintenant demander nos deux formations disponibles.",
+    "contenu": [
+      "Nos deux formations disponibles sont ouvertes aux structures qui accueillent des enfants et des jeunes : ONG, écoles et centres.",
+      "La danse traditionnelle et moderne a lieu le samedi de 14 h à 16 h. L’informatique pour tous se déroule pendant les vacances, de mi-juillet à mi-août.",
+      "Contactez-nous pour connaître le forfait adapté à votre structure."
+    ]
+  }
+]
