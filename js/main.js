@@ -247,6 +247,42 @@
         }));
       });
 
+      // Pastilles du visuel : bulle d'info au survol (et au focus clavier)
+      const pastilles = $$('.visuel .pastille', scope);
+      if (pastilles.length) mm.add('(min-width: 0px)', () => {
+        const visuel = pastilles[0].closest('.visuel');
+        const bulle = document.createElement('div');
+        bulle.className = 'bulle'; bulle.setAttribute('aria-hidden', 'true');
+        visuel.append(bulle);
+        let actif = null;
+        const montre = (p) => {
+          actif = p;
+          const ok = p.dataset.statut === 'Disponible';
+          bulle.innerHTML = `<em class="${ok ? '' : 'bientot'}">${p.dataset.statut}</em><b>${p.dataset.titre}</b><span>${p.dataset.texte}</span>`;
+          const r = p.getBoundingClientRect(), v = visuel.getBoundingClientRect();
+          const enHaut = r.top + r.height / 2 < v.top + v.height / 2;       // pastille du haut : bulle dessous
+          const x = gsap.utils.clamp(110, v.width - 110, r.left - v.left + r.width / 2);
+          const y = enHaut ? r.bottom - v.top + 10 : r.top - v.top - 10;
+          gsap.set(bulle, { x, y, xPercent: -50, yPercent: enHaut ? 0 : -100 });
+          gsap.fromTo(bulle, { autoAlpha: 0, y: y + (enHaut ? -8 : 8), scale: 0.94 },
+            { autoAlpha: 1, y, scale: 1, duration: reduit ? 0.01 : 0.28, ease: MOTION.easeOut, overwrite: true });
+          if (!reduit) gsap.to(p, { scale: 1.08, transformOrigin: '50% 50%', duration: MOTION.micro, ease: MOTION.easeOut, overwrite: 'auto' });
+        };
+        const cache = (p) => {
+          if (actif !== p) return;
+          actif = null;
+          gsap.to(bulle, { autoAlpha: 0, duration: reduit ? 0.01 : MOTION.micro, ease: MOTION.easeIn, overwrite: true });
+          gsap.to(p, { scale: 1, duration: MOTION.micro, ease: MOTION.easeIn, overwrite: 'auto' });
+        };
+        const ecoute = pastilles.map((p) => {
+          const e = () => montre(p), s = () => cache(p);
+          p.addEventListener('mouseenter', e); p.addEventListener('focus', e);
+          p.addEventListener('mouseleave', s); p.addEventListener('blur', s);
+          return () => { p.removeEventListener('mouseenter', e); p.removeEventListener('focus', e); p.removeEventListener('mouseleave', s); p.removeEventListener('blur', s); };
+        });
+        return () => { ecoute.forEach((f) => f()); bulle.remove(); };
+      });
+
       // Boutons magnétiques (ordinateur seulement)
       mm.add('(pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
         $$('.btn-magnet', scope).forEach((b) => {
