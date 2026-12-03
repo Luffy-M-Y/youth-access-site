@@ -312,36 +312,62 @@
         }
       }
 
-      // Acquis : carte du Burkina, repères liés aux cartes (dans les deux sens)
-      const acquis = $('[data-acquis]', scope);
-      if (acquis) mm.add('(min-width: 0px)', () => {
-        const reperes = $$('.repere', acquis), cartesA = $$('.acquis-carte', acquis);
-        const activer = (lieu, anime) => {
+      // Acquis : carte du Burkina (repères rendus depuis data/acquis.json), liés aux cartes de localités
+      const carteBF = $('.carte-bf', scope);
+      if (carteBF && $('.repere', carteBF)) mm.add('(min-width: 0px)', () => {
+        const svg = $('svg', carteBF), reperes = $$('.repere', carteBF), cartesL = $$('.localite', scope);
+        const bulle = $('.bulle-carte', carteBF);
+        const courant = $('.repere.courant', carteBF)?.dataset.lieu;
+        const ouvrir = (lieu) => { if (lieu !== courant) aller('localite.html?id=' + encodeURIComponent(lieu)); };
+        const cacherBulle = () => bulle && gsap.to(bulle, { autoAlpha: 0, y: 8, duration: 0.2, overwrite: true });
+        const montrerBulle = (r) => {
+          const l = r && lieuxParId.get(r.dataset.lieu);
+          if (!bulle || !l) return;
+          bulle.innerHTML = `<em class="${esc(l.couleur)}">${esc(l.badge)}</em><b>${esc(l.nom)}</b>`
+            + `<span class="bulle-chiffres">≈ ${esc(l.jeunes)} jeunes formés · ${esc(l.duree)}</span><span>${esc(l.resume)}</span>`
+            + `<i>${ordinateur ? 'Cliquez pour tout voir' : 'Touchez à nouveau pour tout voir'}</i>`;
+          const [x, y] = proj(l), rs = svg.getBoundingClientRect(), rc = carteBF.getBoundingClientRect();
+          const k = rs.width / 600, px = rs.left - rc.left + x * k, py = rs.top - rc.top + y * k;
+          const w = bulle.offsetWidth, h = bulle.offsetHeight, enBas = py - h - 34 < 0;
+          const left = Math.min(Math.max(px - w / 2, 4), rc.width - w - 4);
+          gsap.set(bulle, { left, top: enBas ? py + 30 : py - h - 30 });
+          gsap.fromTo(bulle, { autoAlpha: 0, y: enBas ? -8 : 8 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: 'power2.out', overwrite: true });
+        };
+        const activer = (lieu, anime, avecBulle) => {
           reperes.forEach((r) => r.classList.toggle('actif', r.dataset.lieu === lieu));
-          cartesA.forEach((c) => c.classList.toggle('actif', c.dataset.lieu === lieu));
+          cartesL.forEach((c) => c.classList.toggle('actif', c.dataset.lieu === lieu));
           const r = reperes.find((x) => x.dataset.lieu === lieu);
           if (anime && r && !reduit) {
             gsap.fromTo($('.onde', r), { scale: 1, opacity: 1, transformOrigin: '50% 50%' }, { scale: 3.4, opacity: 0, duration: 1, ease: 'power2.out' });
             gsap.fromTo($('.point', r), { scale: 1.35, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.6, ease: 'back.out(3)' });
           }
+          if (avecBulle) montrerBulle(r);
         };
         const off = [];
         const ecoute = (el, ev, fn) => { el.addEventListener(ev, fn); off.push(() => el.removeEventListener(ev, fn)); };
-        [...reperes, ...cartesA].forEach((el) => {
-          const go = () => activer(el.dataset.lieu, true);
-          ecoute(el, 'click', go); ecoute(el, 'focus', go);
-          if (ordinateur) ecoute(el, 'mouseenter', go);
-          ecoute(el, 'keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+        reperes.forEach((r) => {
+          const lieu = r.dataset.lieu;
+          ecoute(r, 'click', () => {
+            if (ordinateur || r.classList.contains('actif')) ouvrir(lieu); else activer(lieu, true, true);
+          });
+          ecoute(r, 'focus', () => activer(lieu, true, true));
+          ecoute(r, 'blur', cacherBulle);
+          if (ordinateur) { ecoute(r, 'mouseenter', () => activer(lieu, true, true)); ecoute(r, 'mouseleave', cacherBulle); }
+          ecoute(r, 'keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrir(lieu); } });
         });
-        const pays = $('.pays', acquis), points = $$('.repere .point, .repere .halo', acquis);
-        if (reduit) activer('saaba', false);
+        cartesL.forEach((c) => {
+          if (ordinateur) ecoute(c, 'mouseenter', () => activer(c.dataset.lieu, true, false));
+          ecoute(c, 'focus', () => activer(c.dataset.lieu, true, false));
+        });
+        const pays = $('.pays', carteBF), points = $$('.repere .point, .repere .halo', carteBF);
+        if (reduit) activer(courant, false, false);
         else {
-          gsap.timeline({ scrollTrigger: { trigger: acquis, start: 'top 72%', once: true } })
+          gsap.timeline({ scrollTrigger: { trigger: carteBF, start: 'top 85%', once: true } })
             .from(pays, { drawSVG: 0, duration: 1.6, ease: 'power2.inOut' })
             .from(pays, { fillOpacity: 0, duration: 0.8 }, '-=0.6')
             .from(points, { scale: 0, transformOrigin: '50% 50%', duration: 0.5, stagger: MOTION.tempo, ease: 'back.out(2.5)' }, '-=0.3')
-            .add(() => activer('saaba', true));
-          gsap.to($$('.halo', acquis), { scale: 2.2, opacity: 0, transformOrigin: '50% 50%', duration: 1.8, ease: 'sine.out', repeat: -1, stagger: 0.9, delay: 2.4 });
+            .add(() => activer(courant, true, false));
+          gsap.to($$('.halo', carteBF), { scale: 2.2, opacity: 0, transformOrigin: '50% 50%', duration: 1.8, ease: 'sine.out', repeat: -1, stagger: 0.9, delay: 2.4 });
         }
         return () => off.forEach((f) => f());
       });
@@ -419,8 +445,93 @@
     + `<span class="actu-corps"><span class="actu-meta"><span class="actu-cat">${esc(a.categorie)}</span><time datetime="${esc(a.date)}">${dateFr(a.date)}</time></span>`
     + `<h3>${esc(a.titre)}</h3><p>${esc(a.extrait)}</p><span class="lien">Lire la suite ${FLECHE}</span></span></a>`;
 
+  /* ---------- 5 ter. Nos acquis : une seule source, data/acquis.json ---------- */
+  let acquisP = null;
+  const lieuxParId = new Map();
+  const chargerAcquis = () => (acquisP ||= fetch('data/acquis.json', { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : [])).catch(() => [])
+    .then((d) => { d.forEach((l, i) => { l.couleur = l.couleur === 'bleu' || l.couleur === 'orange' ? l.couleur : (i % 2 ? 'bleu' : 'orange'); lieuxParId.set(l.id, l); }); return d; }));
+  // Projection de la carte (viewBox 600 × 449) : on place un lieu avec sa latitude / longitude
+  const proj = (l) => [l.x ?? 303.34 + (l.lon + 1.5197) * 70.8, l.y ?? 216.07 - (l.lat - 12.3714) * 70.8];
+  const COUL = { orange: '#FC7B06', bleu: '#004CAC' };
+  const aller = (url) => { if (window.barba && viaServeur) barba.go(url); else location.href = url; };
+  const repereSVG = (l, courant) => {
+    const [x, y] = proj(l), c = COUL[l.couleur], w = Math.round(l.nom.length * 9.2 + 34);
+    return `<g class="repere${l.id === courant ? ' courant' : ''}" data-lieu="${esc(l.id)}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})" tabindex="0" role="link" aria-label="${esc(l.nom)} : ${esc(l.resume)}">`
+      + `<circle class="zone" r="38" fill="transparent"/><circle class="halo" r="16" fill="${c}" opacity=".35"/><circle class="onde" r="14" fill="none" stroke="${c}" stroke-width="3" opacity="0"/>`
+      + `<circle class="point" r="13" fill="${c}" stroke="#fff" stroke-width="4"/><g class="etiquette"><rect x="${-w / 2}" y="-62" width="${w}" height="32" rx="16" fill="#14202E"/>`
+      + `<text y="-40" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="15" fill="#fff">${esc(l.nom)}</text></g></g>`;
+  };
+  const carteLieu = (l) => `<a class="localite ${l.couleur}" href="localite.html?id=${encodeURIComponent(l.id)}" data-lieu="${esc(l.id)}" data-reveal>`
+    + `<span class="localite-img"${l.fond ? ` style="background-image:url(${esc(l.fond)})"` : ''}><span class="pastille-texte ${l.couleur}">${esc(l.badge)}</span>`
+    + `<span class="localite-nom"><h3>${esc(l.nom)}</h3><span>${esc(l.region)}</span></span></span>`
+    + `<span class="localite-resume"><span class="localite-chiffres"><span><b>≈ ${esc(l.jeunes)}</b> jeunes formés</span><span><b>${esc(l.duree)}</b> sur place</span></span>`
+    + `<p>${esc(l.resume)}</p><span class="lien">Découvrir ${esc(l.nom)} ${FLECHE}</span></span></a>`;
+  const aVenir = (quoi, l) => `<div class="a-venir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${quoi === 'photos' ? '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/>' : '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>'}</svg><p>Les ${quoi} de ${esc(l.nom)} arrivent bientôt.</p></div>`;
+  const video = (v) => {
+    const media = v.youtube
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtube)}" title="${esc(v.titre || 'Vidéo')}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+      : `<video src="${esc(v.src)}"${v.poster ? ` poster="${esc(v.poster)}"` : ''} controls preload="metadata" playsinline></video>`;
+    return `<figure class="video" data-reveal><div class="video-cadre">${media}</div>${v.titre ? `<figcaption>${esc(v.titre)}</figcaption>` : ''}</figure>`;
+  };
+
+  async function preparerAcquis(scope) {
+    const liste = $('[data-localites]', scope), fiche = $('[data-localite]', scope);
+    if (!liste && !fiche) return;
+    const lieux = await chargerAcquis();
+    const id = fiche ? new URLSearchParams(location.search).get('id') : null;
+    $$('[data-reperes]', scope).forEach((g) => { g.innerHTML = lieux.map((l) => repereSVG(l, id)).join(''); });
+    if (liste) {
+      liste.innerHTML = lieux.length ? lieux.map(carteLieu).join('') : '<p class="actus-attente">Aucune localité pour le moment.</p>';
+      const jeunes = lieux.reduce((t, l) => t + (+l.jeunes || 0), 0);
+      $$('[data-acquis-total]', scope).forEach((el) => { el.dataset.count = el.dataset.acquisTotal === 'jeunes' ? jeunes : lieux.length; });
+    }
+    if (!fiche) return;
+    const l = lieuxParId.get(id), champ = (n) => $(`[data-loc="${n}"]`, scope);
+    if (!l) {
+      champ('nom').textContent = 'Localité introuvable';
+      champ('intro').textContent = 'Cette localité n’existe pas ou a été retirée.';
+      $$('[data-loc-bloc]:not([data-loc-bloc="autres"]), #photos, #videos', scope).forEach((s) => { s.hidden = true; });
+    } else {
+      document.title = `${l.nom} · Nos acquis · YOUTH ACCESS BF`;
+      if (l.fond) champ('fond').style.backgroundImage = `url(${l.fond})`;
+      champ('region').textContent = l.region;
+      champ('nom').innerHTML = `<span class="${l.couleur === 'bleu' ? 'b' : 'o'}">${esc(l.nom)}</span>`;
+      champ('intro').textContent = l.intro;
+      const nbForm = (l.formations || []).length;
+      champ('chiffres').innerHTML = `<span><strong>≈ <span data-count="${+l.jeunes || 0}">${esc(l.jeunes)}</span></strong>jeunes formés</span><span><strong>${esc(l.duree)}</strong>sur place</span>`
+        + (nbForm ? `<span><strong data-count="${nbForm}">${nbForm}</strong>activité${nbForm > 1 ? 's' : ''}</span>` : '');
+      champ('experience').innerHTML = (l.experience || []).map((p) => `<p class="lead" data-reveal>${esc(p)}</p>`).join('');
+      champ('partenaire').innerHTML = l.partenaire ? `<div class="partenaire mini" data-reveal><span class="partenaire-logo"><span class="sans-logo" aria-hidden="true">${esc((l.partenaire.match(/\(([^)]+)\)/) || [])[1] || '')}</span></span><span><span>En partenariat avec</span><b>${esc(l.partenaire)}</b></span></div>` : '';
+      champ('services').innerHTML = (l.services || []).map((s, i) => `<div class="service" data-reveal><span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${esc(s.titre)}</h3><p>${esc(s.texte)}</p></div>`).join('');
+      champ('formations').innerHTML = (l.formations || []).map((f) => `<span>${esc(f)}</span>`).join('');
+      champ('photos').innerHTML = (l.photos || []).length
+        ? l.photos.map((p) => `<button type="button" class="galerie-item" data-src="${esc(p.src)}" data-legende="${esc(p.legende || '')}" data-reveal><img src="${esc(p.src)}" alt="${esc(p.legende || 'Photo à ' + l.nom)}" loading="lazy"></button>`).join('')
+        : aVenir('photos', l);
+      champ('videos').innerHTML = (l.videos || []).length ? l.videos.map(video).join('') : aVenir('vidéos', l);
+    }
+    const autres = lieux.filter((x) => x.id !== id);
+    champ('autres').innerHTML = autres.map(carteLieu).join('');
+    $('[data-loc-bloc="autres"]', scope).hidden = !autres.length;
+  }
+
+  // Visionneuse de photos (galerie des localités)
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.galerie-item'); if (!b) return;
+    let d = $('.visionneuse');
+    if (!d) {
+      d = document.createElement('dialog'); d.className = 'visionneuse';
+      d.innerHTML = '<button type="button" class="visionneuse-fermer" aria-label="Fermer">×</button><img alt=""><p></p>';
+      d.addEventListener('click', (ev) => { if (ev.target === d || ev.target.closest('.visionneuse-fermer')) d.close(); });
+      document.body.append(d);
+    }
+    $('img', d).src = b.dataset.src; $('img', d).alt = b.dataset.legende; $('p', d).textContent = b.dataset.legende;
+    d.showModal();
+  });
+
   async function preparerContenu(scope) {
     const liste = $('[data-actus]', scope), art = $('[data-article]', scope);
+    await preparerAcquis(scope);
     if (!liste && !art) return;
     const data = (await chargerActus()).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
     if (liste) {
@@ -469,7 +580,7 @@
     document.addEventListener('mouseleave', () => gsap.to([rond, point], { opacity: 0, duration: 0.3 }));
     document.addEventListener('mouseover', (e) => {
       const actif = e.target.closest('a, button, input, select, textarea, label');
-      gsap.to(rond, { scale: actif ? 1.7 : 1, backgroundColor: actif ? 'rgba(244,123,32,.12)' : 'rgba(0,0,0,0)', duration: 0.3 });
+      gsap.to(rond, { scale: actif ? 1.7 : 1, backgroundColor: actif ? 'rgba(252,123,6,.12)' : 'rgba(0,0,0,0)', duration: 0.3 });
     });
   }
 

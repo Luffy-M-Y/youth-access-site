@@ -1,0 +1,55 @@
+[
+  {
+    "id": "saaba",
+    "nom": "Saaba",
+    "region": "Province du Kadiogo, région du Centre",
+    "badge": "Depuis 3 ans",
+    "couleur": "orange",
+    "lat": 12.3714,
+    "lon": -1.40,
+    "jeunes": 30,
+    "duree": "3 ans",
+    "resume": "Un groupe de danse créé avec une trentaine d’enfants du CDEJ BF 0264 : talents repérés, jeunes formés, équipe construite.",
+    "fond": "img/photos/danse-flou.webp",
+    "intro": "Depuis 3 ans, nous accompagnons une trentaine d’enfants du Centre de développement pour enfants et jeunes CDEJ BF 0264, à Saaba.",
+    "partenaire": "Compassion International Burkina Faso (CIBF)",
+    "experience": [
+      "Nous avons créé un groupe de danse, repéré les talents et éveillé le potentiel de chaque enfant.",
+      "Nous avons formé les jeunes et construit l’équipe. Aujourd’hui, ils développent leur potentiel en danse traditionnelle, danse moderne, percussions, djembé et instruments traditionnels."
+    ],
+    "services": [
+      { "titre": "Création d’un groupe de danse", "texte": "Un groupe monté avec les enfants du centre, qui répète et progresse ensemble." },
+      { "titre": "Repérage des talents", "texte": "Chaque enfant est observé pour révéler ce qu’il fait le mieux." },
+      { "titre": "Formation et cohésion", "texte": "Les jeunes sont formés et l’équipe se construit dans la durée." }
+    ],
+    "formations": ["Danse traditionnelle", "Danse moderne", "Percussions", "Djembé", "Instruments traditionnels"],
+    "photos": [],
+    "videos": []
+  },
+  {
+    "id": "dedougou",
+    "nom": "Dédougou",
+    "region": "Semaine régionale des métiers (SEREME)",
+    "badge": "SEREME",
+    "couleur": "bleu",
+    "lat": 12.4634,
+    "lon": -3.4614,
+    "jeunes": 30,
+    "duree": "2 semaines",
+    "resume": "Deux semaines de SEREME avec une trentaine de jeunes : la danse comme moment d’épanouissement pendant les pauses.",
+    "fond": "img/photos/sourire-flou.webp",
+    "intro": "Pendant deux semaines, lors de la Semaine régionale des métiers (SEREME), nous avons accompagné une trentaine de jeunes, en complément d’une autre formation.",
+    "partenaire": "",
+    "experience": [
+      "Ici, la danse n’était pas enseignée comme une compétence : c’était un moment d’épanouissement.",
+      "Pendant les pauses, nous dansions avec les jeunes pour qu’ils se détendent."
+    ],
+    "services": [
+      { "titre": "Animation des pauses", "texte": "Des moments de danse partagés pour relâcher la pression entre deux séances." },
+      { "titre": "Accompagnement des jeunes", "texte": "Une présence aux côtés d’une trentaine de jeunes, en complément de leur formation." }
+    ],
+    "formations": ["Danse (épanouissement)"],
+    "photos": [],
+    "videos": []
+  }
+]
