@@ -263,6 +263,10 @@
       });
     }, scope);
 
+    // Contact : formation choisie depuis une autre page (?formation=cuisine)
+    const choix = $('#formation', scope), voulu = new URLSearchParams(location.search).get('formation');
+    if (choix && voulu && [...choix.options].some((o) => o.value === voulu)) choix.value = voulu;
+
     // Recalcul quand les images sont chargées
     const imgs = $$('img', scope).filter((i) => !i.complete);
     Promise.all(imgs.map((i) => new Promise((r) => { i.onload = i.onerror = r; }))).then(() => ScrollTrigger.refresh());
@@ -319,7 +323,7 @@
           current.container.remove();               // l'ancienne page ne doit plus décaler les déclencheurs
           ScrollTrigger.getAll().forEach((t) => t.kill());
           window.scrollTo(0, 0); lenis?.scrollTo(0, { immediate: true, force: true });
-          majLiens(next.namespace);
+          majLiens(next.container.dataset.navActif || next.namespace);
           header.classList.remove('cache');
           const t = next.html.match(/<title>([\s\S]*?)<\/title>/i);
           if (t) document.title = t[1].trim();
@@ -349,13 +353,15 @@
     const f = e.target.closest('#form-contact'); if (!f) return;
     e.preventDefault();
     const d = new FormData(f);
-    const corps = ['Structure : ' + d.get('structure'), 'Nom : ' + d.get('nom'), 'Téléphone : ' + d.get('tel'), 'E-mail : ' + d.get('email'), 'Formation : ' + d.get('formation'), '', d.get('message')].join('\n');
+    const formation = $('#formation', f)?.selectedOptions[0]?.text || '';
+    const corps = ['Structure : ' + d.get('structure'), 'Nom : ' + d.get('nom'), 'Téléphone : ' + d.get('tel'), 'E-mail : ' + d.get('email'), 'Formation : ' + formation, '', d.get('message')].join('\n');
     const dest = f.dataset.email || '';
-    location.href = 'mailto:' + dest + '?subject=' + encodeURIComponent('Demande de catalogue - ' + d.get('structure')) + '&body=' + encodeURIComponent(corps);
+    location.href = 'mailto:' + dest + '?subject=' + encodeURIComponent('Demande de formation - ' + d.get('structure')) + '&body=' + encodeURIComponent(corps);
   });
 
   /* ---------- Démarrage ---------- */
-  majLiens($('[data-barba="container"]')?.dataset.barbaNamespace);
+  const conteneur = $('[data-barba="container"]');
+  majLiens(conteneur?.dataset.navActif || conteneur?.dataset.barbaNamespace);
   const page = $('[data-barba="container"]') || document;
   gsap.set(page, { opacity: 1 });
   intro().then(() => initPage(page));

@@ -12,14 +12,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@barba/core@2.10.3/dist/barba.umd.js"></script>
-  <script defer src="js/main.js?v=3"></script>
+  <script defer src="js/main.js?v=4"></script>
 </head>
 <body data-barba="wrapper">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -43,8 +43,7 @@
     </a>
     <nav class="nav" aria-label="Navigation principale">
       <a href="index.html" data-nav="accueil">Accueil</a>
-      <a href="danse.html" data-nav="danse">Danse</a>
-      <a href="informatique.html" data-nav="informatique">Informatique</a>
+      <a href="catalogue.html" data-nav="catalogue">Catalogue</a>
       <a class="btn btn-primaire btn-magnet" href="contact.html" data-nav="contact">Nous contacter</a>
     </nav>
     <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu-mobile"><span></span><span></span><span></span></button>
@@ -52,13 +51,12 @@
 </header>
 <nav class="menu-mobile" id="menu-mobile" aria-label="Menu mobile" hidden>
   <a href="index.html" data-nav="accueil">Accueil</a>
-  <a href="danse.html" data-nav="danse">Danse</a>
-  <a href="informatique.html" data-nav="informatique">Informatique</a>
+  <a href="catalogue.html" data-nav="catalogue">Catalogue</a>
   <a href="contact.html" data-nav="contact">Contact</a>
   <p class="slogan">Un jeune éveillé, un leader accompli.</p>
 </nav>
 
-<main id="contenu" data-barba="container" data-barba-namespace="danse">
+<main id="contenu" data-barba="container" data-barba-namespace="danse" data-nav-actif="catalogue">
 
   <section class="hero hero-page">
     <span class="blob b1" style="background:var(--orange-c)"></span><span class="blob b2" style="background:var(--bleu-c)"></span>
@@ -67,7 +65,7 @@
         <span class="kicker" data-hero="texte">Formation · Danse</span>
         <h1>Danse traditionnelle <span class="o">et moderne</span></h1>
         <p class="lead" data-hero="texte">Une transmission vivante de la culture, qui prépare aussi l’enfant à son avenir&nbsp;: discipline, confiance et esprit d’équipe.</p>
-        <div class="btns"><a class="btn btn-primaire btn-magnet" data-hero="bouton" href="contact.html">Accueillir la formation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        <div class="btns"><a class="btn btn-primaire btn-magnet" data-hero="bouton" href="contact.html?formation=danse">Accueillir la formation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-secondaire btn-magnet" data-hero="bouton" href="catalogue.html">Tout le catalogue</a></div>
       </div>
       <div class="visuel" data-hero="visuel"><svg viewBox="0 0 500 500" role="img" aria-label="Un djembé et des danseurs">
   <circle class="orbite" cx="250" cy="250" r="232" fill="none" stroke="#FFD4B3" stroke-width="2" stroke-dasharray="4 14"/>
@@ -155,11 +153,11 @@
       <div class="grid">
         <div>
           <span class="logo-f"><img src="img/logo.webp" alt="YOUTH ACCESS BF" width="553" height="373"></span>
-          <p style="margin-top:1.2rem;max-width:26em">Entreprise sociale burkinabè : danse traditionnelle et moderne, et informatique pour tous, directement dans vos structures.</p>
+          <p style="margin-top:1.2rem;max-width:26em">Entreprise sociale burkinabè : des formations pratiques pour révéler le talent des jeunes, directement dans vos structures.</p>
         </div>
         <div>
           <h4>Nos formations</h4>
-          <ul><li><a href="danse.html">Danse traditionnelle et moderne</a></li><li><a href="informatique.html">Informatique pour tous</a></li><li><a href="contact.html">Demander le catalogue</a></li></ul>
+          <ul><li><a href="danse.html">Danse traditionnelle et moderne</a></li><li><a href="informatique.html">Informatique pour tous</a></li><li><a href="cuisine.html">Cuisine, pâtisserie et mets gourmets</a></li><li><a href="import-export.html">Import-export et achat sur Alibaba</a></li><li><a href="catalogue.html">Tout le catalogue</a></li></ul>
         </div>
         <div>
           <h4>Contact</h4>

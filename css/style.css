@@ -285,3 +285,27 @@ h1[tabindex="-1"]:focus{outline:none}
 .coord span a{color:var(--bleu);font-weight:600;text-decoration:none;display:block}
 .coord span a:hover{color:var(--orange)}
 .footer a[href^="tel:"],.footer a[href^="mailto:"]{white-space:nowrap}
+
+/* ---------- Catalogue (v4) ---------- */
+.carte-u.cuisine{background:linear-gradient(150deg,#E0782E 0%,var(--orange-f) 50%,#8A3E06 100%)}
+.carte-u.export{background:linear-gradient(150deg,#1A4F8F 0%,var(--bleu-f) 55%,#041D3E 100%)}
+.statut{align-self:flex-start;display:inline-flex;align-items:center;gap:.45em;background:#fff;color:var(--encre);font-family:var(--f-titre);font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:.4em .9em;border-radius:999px;margin-bottom:1.2rem}
+.statut::before{content:"";width:8px;height:8px;border-radius:50%;background:#1E9E57}
+.statut.bientot::before{background:var(--orange)}
+.domaines{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem}
+.domaine{display:flex;flex-direction:column;background:#fff;border:1px solid var(--trait);border-radius:var(--rayon);padding:1.6rem;text-decoration:none;transition:transform .4s var(--ease-out),box-shadow .4s,border-color .4s}
+.domaine:hover{transform:translateY(-6px);box-shadow:var(--ombre);border-color:transparent}
+.domaine .ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--orange);margin-bottom:1.1rem}
+.domaine .ico svg{width:28px;height:28px;stroke:#fff}
+.domaine.info .ico{background:var(--bleu)}
+.domaine.cuisine .ico{background:var(--orange-f)}
+.domaine.export .ico{background:var(--bleu-f)}
+.domaine .statut{background:var(--fond-2);border:1px solid var(--trait)}
+.domaine h3{font-size:1.15rem}
+.domaine p{color:var(--gris);font-size:.95rem;margin:0 0 1.2rem}
+.domaine .lien{margin-top:auto;display:inline-flex;align-items:center;gap:.4rem;font-family:var(--f-titre);font-weight:700;color:var(--bleu)}
+.domaine .lien svg{width:18px;height:18px;transition:transform .3s var(--ease-out)}
+.domaine:hover .lien svg{transform:translateX(4px)}
+@media (min-width:1001px){.chiffres.c3{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:1000px){.domaines{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.domaines{grid-template-columns:1fr}}
