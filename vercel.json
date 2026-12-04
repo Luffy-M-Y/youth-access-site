@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/rencontres.html",
+      "destination": "/sensibilisation-panel.html",
+      "permanent": true
+    }
+  ]
+}

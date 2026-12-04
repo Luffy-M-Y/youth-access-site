@@ -14,12 +14,14 @@ Copiez un bloc existant entre `{` et `}`, collez-le après le dernier (séparé 
 | `badge` | Petite étiquette (ex. `Depuis 2025`, `SEREME`). |
 | `couleur` | `orange` ou `bleu`. |
 | `lat`, `lon` | Coordonnées GPS (Google Maps : clic droit sur le lieu). Placent le repère sur la carte. |
-| `jeunes` | Nombre de jeunes formés (un nombre, sans guillemets). |
+| `jeunes` | Nombre de jeunes (un nombre, sans guillemets). |
+| `suivi` | `accompagnés` (suivis dans la durée) ou `approchés` (rencontrés ponctuellement). Les totaux de la page en dépendent : ne jamais présenter des jeunes approchés comme accompagnés. |
 | `duree` | Durée sur place (ex. `2 semaines`). |
 | `resume` | Une ou deux phrases : c'est le texte qui apparaît au survol. |
 | `fond` | Image d'arrière-plan floutée (facultatif). |
 | `intro` | Le paragraphe d'ouverture de la page. |
 | `partenaire` | Nom du partenaire, ou `""` s'il n'y en a pas. |
+| `partenaireLogo` | Chemin du logo du partenaire (facultatif, ex. `img/partenaires/cibf.webp`). |
 | `experience` | Liste de paragraphes : l'expérience avec les jeunes. |
 | `services` | Liste de `{ "titre": ..., "texte": ... }` : les services rendus. |
 | `formations` | Liste des formations ou activités. |

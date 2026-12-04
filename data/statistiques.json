@@ -1,0 +1,19 @@
+{
+  "photo": "img/chiffres-cles.webp",
+  "photoAlt": "Un groupe d’enfants et de jeunes en t-shirts YOUTH ACCESS BF, souriants, pouces levés",
+  "indicateurs": [
+    {
+      "valeur": 60,
+      "libelle": "Jeunes",
+      "phrase": "Une soixantaine de jeunes approchés, dont {second} accompagnés.",
+      "second": 30,
+      "visible": true
+    },
+    {
+      "valeur": 2,
+      "libelle": "Localités touchées",
+      "phrase": "Saaba et Dédougou",
+      "visible": false
+    }
+  ]
+}

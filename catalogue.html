@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Catalogue des formations · YOUTH ACCESS BF</title>
-  <meta name="description" content="Les 8 offres de YOUTH ACCESS BF : danse, informatique, accompagnement scolaire, musique, éducation numérique, rencontres avec des modèles, cuisine et import-export.">
+  <meta name="description" content="Les 9 prestations de YOUTH ACCESS BF : danse, informatique, accompagnement scolaire, musique, éducation numérique, sensibilisation et panels, cuisine, import-export et décoration.">
   <meta name="theme-color" content="#004CAC">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="YOUTH ACCESS BF">
   <meta property="og:title" content="Catalogue des formations · YOUTH ACCESS BF">
-  <meta property="og:description" content="Les 8 offres de YOUTH ACCESS BF : danse, informatique, accompagnement scolaire, musique, éducation numérique, rencontres avec des modèles, cuisine et import-export.">
+  <meta property="og:description" content="Les 9 prestations de YOUTH ACCESS BF : danse, informatique, accompagnement scolaire, musique, éducation numérique, sensibilisation et panels, cuisine, import-export et décoration.">
   <meta property="og:image" content="https://youth-access-site.vercel.app/img/logo.png">
   <meta property="og:locale" content="fr_FR">
   <link rel="icon" href="img/favicon.png">
@@ -18,14 +18,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=10">
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@barba/core@2.10.3/dist/barba.umd.js"></script>
-  <script defer src="js/main.js?v=8"></script>
+  <script defer src="js/main.js?v=10"></script>
 </head>
 <body data-barba="wrapper">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -76,7 +76,7 @@
       <div>
         <span class="kicker" data-hero="texte">Catalogue des formations</span>
         <h1>Des compétences <span class="o">pour la vie</span></h1>
-        <p class="lead" data-hero="texte">Arts, école, numérique, métiers, rencontres&nbsp;: découvrez les formations que nous donnons aujourd’hui et celles qui arrivent bientôt.</p>
+        <p class="lead" data-hero="texte">Arts, école, numérique, métiers, sensibilisation&nbsp;: découvrez les formations que nous donnons aujourd’hui et celles qui arrivent bientôt.</p>
         <div class="btns"><a class="btn btn-primaire btn-magnet" data-hero="bouton" href="#offres" data-no-barba>Voir les offres <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-secondaire btn-magnet" data-hero="bouton" href="contact.html">Demander un forfait</a></div>
       </div>
       <div class="visuel" data-hero="visuel"><svg viewBox="0 0 500 500" role="img" aria-label="Les quatre domaines de formation">
@@ -97,12 +97,20 @@
       <span class="kicker">Toutes nos offres</span>
       <h2 data-split>Choisissez un domaine</h2>
       <div class="chiffres c3">
-        <div class="chiffre" data-reveal><strong><span data-count-auto="total">0</span></strong><span>offres de formation</span></div>
+        <div class="chiffre" data-reveal><strong><span data-count-auto="total">0</span></strong><span>prestations</span></div>
         <div class="chiffre" data-reveal><strong><span data-count-auto="dispo">0</span></strong><span>disponibles aujourd’hui</span></div>
         <div class="chiffre" data-reveal><strong><span data-count-auto="bientot">0</span></strong><span>en préparation</span></div>
       </div>
-      <div class="filtres" data-filtres="#grille-offres" role="group" aria-label="Filtrer par domaine"><button type="button" data-filtre="tout" aria-pressed="true">Tout</button><button type="button" data-filtre="Arts et culture" aria-pressed="false">Arts et culture</button><button type="button" data-filtre="Scolaire" aria-pressed="false">Scolaire</button><button type="button" data-filtre="Numérique" aria-pressed="false">Numérique</button><button type="button" data-filtre="Métiers et entrepreneuriat" aria-pressed="false">Métiers et entrepreneuriat</button><button type="button" data-filtre="Rencontres et inspiration" aria-pressed="false">Rencontres et inspiration</button></div>
+      <div class="filtres" data-filtres="#grille-offres" role="group" aria-label="Filtrer par domaine"><button type="button" data-filtre="tout" aria-pressed="true">Tout</button><button type="button" data-filtre="Arts et culture" aria-pressed="false">Arts et culture</button><button type="button" data-filtre="Scolaire" aria-pressed="false">Scolaire</button><button type="button" data-filtre="Numérique" aria-pressed="false">Numérique</button><button type="button" data-filtre="Métiers et entrepreneuriat" aria-pressed="false">Métiers et entrepreneuriat</button><button type="button" data-filtre="Sensibilisation et panel" aria-pressed="false">Sensibilisation et panel</button><button type="button" data-filtre="Décoration" aria-pressed="false">Décoration</button></div>
       <div class="univers" id="grille-offres">
+        <a class="carte-u c-bleu" href="contact.html?formation=decoration" data-cat="Décoration" data-offre="Disponible" data-reveal>
+          <span class="carte-haut"><span class="statut">Déjà disponible</span><span class="domaine-nom">Décoration</span></span>
+          <h3>Décoration intérieure et événementielle</h3>
+          <p>Nous embellissons vos espaces et vos événements : agencement, couleurs et objets décoratifs pour vos intérieurs, mise en scène de vos cérémonies, anniversaires, fêtes et rencontres selon votre thème, du montage au démontage.</p>
+          <div class="tags"><span>Intérieur</span><span>Événementiel</span><span>Sur devis</span></div>
+          <span class="plus"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></i>Demander un devis</span>
+          <span class="deco"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M9 21v-5h6v5"/><path d="M8 11h2M14 11h2"/></svg></span>
+        </a>
         <a class="carte-u c-orange" href="danse.html" data-cat="Arts et culture" data-offre="Disponible" data-reveal>
           <span class="carte-haut"><span class="statut">Disponible</span><span class="domaine-nom">Arts et culture</span></span>
           <h3>Danse traditionnelle et moderne</h3>
@@ -143,11 +151,11 @@
           <span class="plus"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></i>Découvrir l’offre</span>
           <span class="deco"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 8.5l3 1.2v2.3c0 2-1.3 3.3-3 4-1.7-.7-3-2-3-4V9.7z"/></svg></span>
         </a>
-        <a class="carte-u c-orange" href="rencontres.html" data-cat="Rencontres et inspiration" data-offre="Bientôt" data-reveal>
-          <span class="carte-haut"><span class="statut bientot">Bientôt</span><span class="domaine-nom">Rencontres et inspiration</span></span>
-          <h3>Rencontres avec des modèles</h3>
-          <p>Des conférences-échanges avec des spécialistes et des personnalités ressources, qui partagent leur parcours et écoutent les jeunes.</p>
-          <div class="tags"><span>Événements ponctuels</span><span>Conférences-échanges</span></div>
+        <a class="carte-u c-orange" href="sensibilisation-panel.html" data-cat="Sensibilisation et panel" data-offre="Bientôt" data-reveal>
+          <span class="carte-haut"><span class="statut bientot">Bientôt</span><span class="domaine-nom">Sensibilisation et panel</span></span>
+          <h3>Sensibilisation et panel</h3>
+          <p>Des séances de sensibilisation et des panels avec des spécialistes et des personnalités ressources, qui partagent leur parcours et écoutent les jeunes.</p>
+          <div class="tags"><span>Événements ponctuels</span><span>Panels</span></div>
           <span class="plus"><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></i>Découvrir l’offre</span>
           <span class="deco"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span>
         </a>
@@ -172,7 +180,7 @@
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true"><div class="piste"><span>Arts et culture</span><span>Scolaire</span><span>Numérique</span><span>Métiers et entrepreneuriat</span><span>Rencontres et inspiration</span><span>Et bientôt d’autres</span></div></div>
+  <div class="marquee" aria-hidden="true"><div class="piste"><span>Arts et culture</span><span>Scolaire</span><span>Numérique</span><span>Métiers et entrepreneuriat</span><span>Sensibilisation et panel</span><span>Décoration</span><span>Et bientôt d’autres</span></div></div>
 
   <section class="section">
     <div class="wrap">
@@ -194,7 +202,7 @@
         </div>
         <div>
           <h4>Nos formations</h4>
-          <ul><li><a href="danse.html">Danse traditionnelle et moderne</a></li><li><a href="informatique.html">Informatique pour tous</a></li><li><a href="accompagnement-scolaire.html">Accompagnement scolaire</a></li><li><a href="musique.html">Musique et orchestre</a></li><li><a href="education-numerique.html">Éducation numérique</a></li><li><a href="rencontres.html">Rencontres avec des modèles</a></li><li><a href="cuisine.html">Cuisine, pâtisserie et mets gourmets</a></li><li><a href="import-export.html">Import-export et achat sur Alibaba</a></li><li><a href="catalogue.html">Tout le catalogue</a></li></ul>
+          <ul><li><a href="danse.html">Danse traditionnelle et moderne</a></li><li><a href="informatique.html">Informatique pour tous</a></li><li><a href="accompagnement-scolaire.html">Accompagnement scolaire</a></li><li><a href="musique.html">Musique et orchestre</a></li><li><a href="education-numerique.html">Éducation numérique</a></li><li><a href="sensibilisation-panel.html">Sensibilisation et panel</a></li><li><a href="cuisine.html">Cuisine, pâtisserie et mets gourmets</a></li><li><a href="import-export.html">Import-export et achat sur Alibaba</a></li><li><a href="catalogue.html">Tout le catalogue</a></li></ul>
         </div>
         <div>
           <h4>YOUTH ACCESS</h4>

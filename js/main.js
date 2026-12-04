@@ -324,7 +324,7 @@
           const l = r && lieuxParId.get(r.dataset.lieu);
           if (!bulle || !l) return;
           bulle.innerHTML = `<em class="${esc(l.couleur)}">${esc(l.badge)}</em><b>${esc(l.nom)}</b>`
-            + `<span class="bulle-chiffres">≈ ${esc(l.jeunes)} jeunes formés · ${esc(l.duree)}</span><span>${esc(l.resume)}</span>`
+            + `<span class="bulle-chiffres">≈ ${esc(l.jeunes)} jeunes ${esc(l.suivi || 'approchés')} · ${esc(l.duree)}</span><span>${esc(l.resume)}</span>`
             + `<i>${ordinateur ? 'Cliquez pour tout voir' : 'Touchez à nouveau pour tout voir'}</i>`;
           const [x, y] = proj(l), rs = svg.getBoundingClientRect(), rc = carteBF.getBoundingClientRect();
           const k = rs.width / 600, px = rs.left - rc.left + x * k, py = rs.top - rc.top + y * k;
@@ -366,6 +366,7 @@
             .from(pays, { drawSVG: 0, duration: 1.6, ease: 'power2.inOut' })
             .from(pays, { fillOpacity: 0, duration: 0.8 }, '-=0.6')
             .from(points, { scale: 0, transformOrigin: '50% 50%', duration: 0.5, stagger: MOTION.tempo, ease: 'back.out(2.5)' }, '-=0.3')
+            .from($$('.repere .etiquette', carteBF), { autoAlpha: 0, y: 6, duration: 0.4, stagger: MOTION.tempo, clearProps: 'all' }, '<0.2')
             .add(() => activer(courant, true, false));
           gsap.to($$('.halo', carteBF), { scale: 2.2, opacity: 0, transformOrigin: '50% 50%', duration: 1.8, ease: 'sine.out', repeat: -1, stagger: 0.9, delay: 2.4 });
         }
@@ -465,7 +466,7 @@
   const carteLieu = (l) => `<a class="localite ${l.couleur}" href="localite.html?id=${encodeURIComponent(l.id)}" data-lieu="${esc(l.id)}" data-reveal>`
     + `<span class="localite-img"${l.fond ? ` style="background-image:url(${esc(l.fond)})"` : ''}><span class="pastille-texte ${l.couleur}">${esc(l.badge)}</span>`
     + `<span class="localite-nom"><h3>${esc(l.nom)}</h3><span>${esc(l.region)}</span></span></span>`
-    + `<span class="localite-resume"><span class="localite-chiffres"><span><b>≈ ${esc(l.jeunes)}</b> jeunes formés</span><span><b>${esc(l.duree)}</b> sur place</span></span>`
+    + `<span class="localite-resume"><span class="localite-chiffres"><span><b>≈ ${esc(l.jeunes)}</b> jeunes ${esc(l.suivi || 'approchés')}</span><span><b>${esc(l.duree)}</b> sur place</span></span>`
     + `<p>${esc(l.resume)}</p><span class="lien">Découvrir ${esc(l.nom)} ${FLECHE}</span></span></a>`;
   const aVenir = (quoi, l) => `<div class="a-venir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${quoi === 'photos' ? '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/>' : '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>'}</svg><p>Les ${quoi} de ${esc(l.nom)} arrivent bientôt.</p></div>`;
   const video = (v) => {
@@ -483,8 +484,10 @@
     $$('[data-reperes]', scope).forEach((g) => { g.innerHTML = lieux.map((l) => repereSVG(l, id)).join(''); });
     if (liste) {
       liste.innerHTML = lieux.length ? lieux.map(carteLieu).join('') : '<p class="actus-attente">Aucune localité pour le moment.</p>';
-      const jeunes = lieux.reduce((t, l) => t + (+l.jeunes || 0), 0);
-      $$('[data-acquis-total]', scope).forEach((el) => { el.dataset.count = el.dataset.acquisTotal === 'jeunes' ? jeunes : lieux.length; });
+      // « approchés » = tous les jeunes rencontrés ; « accompagnés » = suivis dans la durée (jamais confondus)
+      const somme = (f) => lieux.filter(f).reduce((t, l) => t + (+l.jeunes || 0), 0);
+      const totaux = { approches: somme(() => true), accompagnes: somme((l) => l.suivi === 'accompagnés'), lieux: lieux.length };
+      $$('[data-acquis-total]', scope).forEach((el) => { el.dataset.count = totaux[el.dataset.acquisTotal] ?? 0; });
     }
     if (!fiche) return;
     const l = lieuxParId.get(id), champ = (n) => $(`[data-loc="${n}"]`, scope);
@@ -499,10 +502,10 @@
       champ('nom').innerHTML = `<span class="${l.couleur === 'bleu' ? 'b' : 'o'}">${esc(l.nom)}</span>`;
       champ('intro').textContent = l.intro;
       const nbForm = (l.formations || []).length;
-      champ('chiffres').innerHTML = `<span><strong>≈ <span data-count="${+l.jeunes || 0}">${esc(l.jeunes)}</span></strong>jeunes formés</span><span><strong>${esc(l.duree)}</strong>sur place</span>`
+      champ('chiffres').innerHTML = `<span><strong>≈ <span data-count="${+l.jeunes || 0}">${esc(l.jeunes)}</span></strong>jeunes ${esc(l.suivi || 'approchés')}</span><span><strong>${esc(l.duree)}</strong>sur place</span>`
         + (nbForm ? `<span><strong data-count="${nbForm}">${nbForm}</strong>activité${nbForm > 1 ? 's' : ''}</span>` : '');
       champ('experience').innerHTML = (l.experience || []).map((p) => `<p class="lead" data-reveal>${esc(p)}</p>`).join('');
-      champ('partenaire').innerHTML = l.partenaire ? `<div class="partenaire mini" data-reveal><span class="partenaire-logo"><span class="sans-logo" aria-hidden="true">${esc((l.partenaire.match(/\(([^)]+)\)/) || [])[1] || '')}</span></span><span><span>En partenariat avec</span><b>${esc(l.partenaire)}</b></span></div>` : '';
+      champ('partenaire').innerHTML = l.partenaire ? `<div class="partenaire mini" data-reveal><span class="partenaire-logo">${l.partenaireLogo ? `<img src="${esc(l.partenaireLogo)}" alt="Logo de ${esc(l.partenaire)}" loading="lazy">` : `<span class="sans-logo" aria-hidden="true">${esc((l.partenaire.match(/\(([^)]+)\)/) || [])[1] || '')}</span>`}</span><span><span>En partenariat avec</span><b>${esc(l.partenaire)}</b></span></div>` : '';
       champ('services').innerHTML = (l.services || []).map((s, i) => `<div class="service" data-reveal><span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${esc(s.titre)}</h3><p>${esc(s.texte)}</p></div>`).join('');
       champ('formations').innerHTML = (l.formations || []).map((f) => `<span>${esc(f)}</span>`).join('');
       champ('photos').innerHTML = (l.photos || []).length
@@ -529,9 +532,29 @@
     d.showModal();
   });
 
+  /* ---------- 5 quater. Chiffres clés de l'accueil : data/statistiques.json ---------- */
+  async function preparerStats(scope) {
+    const bloc = $('[data-stats]', scope); if (!bloc) return;
+    const d = await fetch('data/statistiques.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    if (!d) return;                                   // échec : on garde les valeurs écrites dans la page
+    const vis = (d.indicateurs || []).filter((i) => i.visible !== false);
+    const [p, ...autres] = vis;
+    if (p) {
+      const phrase = esc(p.phrase || '').replace('{second}', p.second != null ? `<b class="cc-second"><span data-count="${+p.second}">${+p.second}</span></b>` : '');
+      $('[data-stats-principal]', bloc).innerHTML = `<p class="cc-chiffre" data-reveal><strong data-count="${+p.valeur}">${+p.valeur}</strong><span class="cc-label">${esc(p.libelle)}</span></p>`
+        + `<p class="cc-phrase" data-reveal>${phrase}</p>`;
+    }
+    const ul = $('[data-stats-autres]', bloc);
+    ul.innerHTML = autres.map((i) => `<li data-reveal><strong data-count="${+i.valeur}">${+i.valeur}</strong>${esc(i.libelle)}${i.phrase ? `<span>${esc(i.phrase)}</span>` : ''}</li>`).join('');
+    ul.hidden = !autres.length;
+    if (d.photo && d.photo !== 'img/chiffres-cles.webp') {
+      $('[data-stats-photo]', bloc).innerHTML = `<img src="${esc(d.photo)}" alt="${esc(d.photoAlt || '')}" width="1600" height="1067" loading="lazy" decoding="async">`;
+    } else if (d.photoAlt) $('[data-stats-photo] img', bloc).alt = d.photoAlt;
+  }
+
   async function preparerContenu(scope) {
     const liste = $('[data-actus]', scope), art = $('[data-article]', scope);
-    await preparerAcquis(scope);
+    await Promise.all([preparerAcquis(scope), preparerStats(scope)]);
     if (!liste && !art) return;
     const data = (await chargerActus()).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
     if (liste) {
