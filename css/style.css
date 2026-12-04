@@ -79,7 +79,6 @@ section{position:relative}
 .preloader{position:fixed;inset:0;z-index:100;background:#fff;display:grid;place-items:center;clip-path:inset(0 0 0 0)}
 .preloader .box{display:grid;justify-items:center;gap:1.4rem;padding:2rem;text-align:center}
 .preloader .emb{position:relative;width:min(260px,60vw)}
-.preloader .emb svg{position:absolute;inset:-18% -14% auto;width:128%;overflow:visible}
 .preloader .slogan{font-family:var(--f-titre);font-weight:600;color:var(--bleu);font-size:clamp(1rem,2.6vw,1.35rem)}
 .preloader .pct{font-family:var(--f-titre);font-weight:800;color:var(--orange);font-size:.95rem;letter-spacing:.2em}
 html:not(.js) .preloader{display:none}

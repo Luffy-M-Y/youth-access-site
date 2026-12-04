@@ -84,7 +84,6 @@
     const split = SplitText.create($('.slogan', el), { type: 'words' });
     const tl = gsap.timeline({ defaults: { ease: MOTION.easeOut } });
     tl.from($('.emb img', el), { scale: 0.6, opacity: 0, duration: 0.9, ease: 'back.out(1.6)' })
-      .from($$('.arc', el), { drawSVG: 0, duration: 1, stagger: 0.15, ease: 'power2.inOut' }, 0.1)
       .from(split.words, { y: 18, opacity: 0, stagger: MOTION.tempo, duration: 0.5 }, 0.6)
       .to(c, { v: 100, duration: 1.6, ease: 'power1.inOut', onUpdate: () => { pct.textContent = Math.round(c.v) + ' %'; } }, 0)
       .to($('.box', el), { y: -30, opacity: 0, duration: MOTION.sortie, ease: MOTION.easeIn }, '+=0.15')
